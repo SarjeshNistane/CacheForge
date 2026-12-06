@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en" data-type="software" data-site-kind="software" data-radius="sharp" data-buttons="solid">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="page-type" content="software" />
+  <meta name="site-kind" content="software" />
+  <title>CacheForge — C++20 WebAssembly Live Demo</title>
+  <script>document.documentElement.classList.add("m-enter");</script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-wrap">
+      <a class="skip-link" href="#top">Skip to content</a>
+      <a class="brand" href="#top" aria-label="CacheForge home">
+        <span class="brand-mark" aria-hidden="true">CF</span>
+        <span>CacheForge</span>
+      </a>
+      <div id="engine-status" class="status status-loading" role="status" aria-live="polite">Loading WASM</div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" data-enter>
+      <div class="wrap hero-wrap">
+      <div class="hero-text">
+      <div class="hero-copy">
+        <p class="eyebrow">C++20 engine <span>/</span> WebAssembly</p>
+        <h1>C++20 cache engine</h1>
+        <p class="hero-lead">Run LRU and LFU eviction, TTL expiry, and shard operations directly in this browser.</p>
+
+        <div class="workload">
+          <div class="field">
+            <label for="policy">Eviction policy</label>
+            <select id="policy">
+              <option value="lru" selected>LRU — Least Recently Used</option>
+              <option value="lfu">LFU — Least Frequently Used</option>
+            </select>
+          </div>
+          <div class="field field-capacity">
+            <label for="capacity">Capacity</label>
+            <input id="capacity" type="number" min="1" max="1000" value="4" />
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button id="btn-skewed" class="btn btn-primary" type="button">Run workload</button>
+          <button id="btn-reset" class="btn btn-secondary" type="button">Reset cache</button>
+        </div>
+      </div>
+
+      <div class="app-frame" data-visual="cache-console" aria-label="CacheForge operations">
+        <div class="app-toolbar">
+          <div>
+            <span class="window-dot"></span>
+            <span class="window-dot"></span>
+            <span class="window-dot"></span>
+          </div>
+          <code>cacheforge.wasm</code>
+          <span id="engine-mode" class="mode">LRU</span>
+        </div>
+
+        <div class="app-body">
+          <div class="operation-area">
+            <div class="app-heading">
+              <div>
+                <span class="section-label">Operations</span>
+                <div class="app-title">Cache console</div>
+              </div>
+              <button id="btn-purge" class="text-action" type="button">Purge TTL</button>
+            </div>
+
+            <div class="op-row">
+              <div class="field">
+                <label for="key-input">Key</label>
+                <input id="key-input" type="text" placeholder="Key" value="alpha" />
+              </div>
+              <div class="field">
+                <label for="val-input">Value</label>
+                <input id="val-input" type="text" placeholder="Value" value="100" />
+              </div>
+              <div class="field ttl-field">
+                <label for="ttl-input">TTL ms</label>
+                <input id="ttl-input" type="number" min="0" placeholder="0" value="0" />
+              </div>
+            </div>
+
+            <div class="action-row">
+              <button id="btn-put" class="btn btn-primary" type="button">Put entry</button>
+              <button id="btn-get" class="btn btn-secondary" type="button">Get key</button>
+              <button id="btn-erase" class="btn btn-danger" type="button">Erase key</button>
+              <button id="btn-clear" class="btn btn-secondary" type="button">Clear</button>
+            </div>
+
+            <div class="log-head">
+              <span class="section-label">Activity</span>
+              <span class="live-dot" aria-hidden="true"></span>
+            </div>
+            <pre id="log" class="log" aria-live="polite"></pre>
+          </div>
+
+          <aside class="telemetry">
+            <span class="section-label">Live telemetry</span>
+            <div class="hit-card">
+              <span id="stat-hitrate" class="hit-rate">0.0%</span>
+              <span class="stat-label">Hit rate</span>
+              <div class="meter" aria-hidden="true"><span id="hit-meter"></span></div>
+            </div>
+            <dl class="metric-list">
+              <div><dt>Size</dt><dd id="stat-size">0 / 4</dd></div>
+              <div><dt>Hits</dt><dd id="stat-hits">0</dd></div>
+              <div><dt>Misses</dt><dd id="stat-misses">0</dd></div>
+              <div><dt>Evictions</dt><dd id="stat-evictions">0</dd></div>
+              <div><dt>Expirations</dt><dd id="stat-expirations">0</dd></div>
+            </dl>
+          </aside>
+        </div>
+      </div>
+      </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="cacheforge.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

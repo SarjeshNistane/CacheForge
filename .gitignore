@@ -1,0 +1,16 @@
+build/
+*.exe
+*.o
+*.obj
+*.a
+*.lib
+*.pdb
+.cache/
+.deps/
+.planning/
+.taste-skill/
+.vs/
+.vscode/
+web/cacheforge.js
+web/cacheforge.wasm
+!web/cacheforge.js
