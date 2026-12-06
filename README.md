@@ -69,3 +69,7 @@ auto answer = cache.take("answer");
 - `examples/` — command-line demo
 - `benchmarks/` — performance benchmarks
 - `wasm/` and `web/` — WebAssembly browser demo
+
+## Development note
+
+AI tools assisted with parts of the implementation and documentation.
